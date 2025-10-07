@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Lista de Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">📝 TaskMaster</h1>
+            <p class="header__subtitle">Organiza tus tareas de manera eficiente</p>
+        </header>
+
+        <div class="stats">
+            <div class="stats__card">
+                <span class="stats__number" id="total-tareas">0</span>
+                <span class="stats__label">Total</span>
+            </div>
+            <div class="stats__card">
+                <span class="stats__number" id="tareas-pendientes">0</span>
+                <span class="stats__label">Pendientes</span>
+            </div>
+            <div class="stats__card">
+                <span class="stats__number" id="tareas-completadas">0</span>
+                <span class="stats__label">Completadas</span>
+            </div>
+            <div class="stats__card">
+                <span class="stats__number" id="progreso">0%</span>
+                <span class="stats__label">Progreso</span>
+            </div>
+        </div>
+
+        <form class="task-form" id="task-form">
+            <input type="text" class="task-form__input" id="input-tarea" placeholder="¿Qué necesitas hacer hoy?" maxlength="100" required>
+            <select class="task-form__select" id="prioridad-tarea">
+                <option value="baja">🟢 Baja</option>
+                <option value="media" selected>🟡 Media</option>
+                <option value="alta">🔴 Alta</option>
+            </select>
+            <input type="date" class="task-form__input" id="fecha-limite">
+            <button type="submit" class="task-form__button">➕ Agregar</button>
+        </form>
+
+        <div class="filters">
+            <button class="filters__button filters__button--active" data-filtro="todas">Todas</button>
+            <button class="filters__button" data-filtro="pendientes">Pendientes</button>
+            <button class="filters__button" data-filtro="completadas">Completadas</button>
+            <button class="filters__button" data-filtro="alta">Alta Prioridad</button>
+        </div>
+
+        <div class="search">
+            <input type="text" class="search__input" id="buscar-tarea" placeholder="🔍 Buscar tareas...">
+        </div>
+
+        <div class="task-list" id="lista-tareas">
+            <!-- Las tareas se cargan dinámicamente -->
+        </div>
+
+        <div class="bulk-actions">
+            <button class="bulk-actions__button" id="btn-completar-todas">✅ Completar Todas</button>
+            <button class="bulk-actions__button" id="btn-eliminar-completadas">🗑️ Eliminar Completadas</button>
+            <button class="bulk-actions__button" id="btn-exportar">📤 Exportar</button>
+        </div>
+    </div>
+
+    <!-- Modal de edición -->
+    <div id="modal-editar" class="modal">
+        <div class="modal__content">
+            <span class="modal__close">&times;</span>
+            <h2 class="modal__title">✏️ Editar Tarea</h2>
+            <form class="modal__form" id="form-editar">
+                <input type="text" class="modal__input" id="editar-texto" placeholder="Texto de la tarea" required>
+                <select class="modal__select" id="editar-prioridad">
+                    <option value="baja">🟢 Baja</option>
+                    <option value="media">🟡 Media</option>
+                    <option value="alta">🔴 Alta</option>
+                </select>
+                <input type="date" class="modal__input" id="editar-fecha">
+                <textarea class="modal__textarea" id="editar-notas" placeholder="Notas adicionales (opcional)" rows="3"></textarea>
+                <div class="modal__actions">
+                    <button type="submit" class="modal__button modal__button--primary">💾 Guardar</button>
+                    <button type="button" class="modal__button modal__button--secondary">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="dom.js"></script>
+    <script src="storage.js"></script>
+    <script src="notifications.js"></script>
+    <script src="modal.js"></script>
+    <script src="tasks.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

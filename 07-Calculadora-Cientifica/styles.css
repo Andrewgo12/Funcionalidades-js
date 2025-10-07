@@ -1,0 +1,175 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    min-height: 100vh; 
+    padding: 20px;
+}
+
+.calculadora {
+    background: white; 
+    border-radius: 20px; 
+    padding: 20px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 500px; 
+    margin: 0 auto;
+}
+
+.pantalla {
+    background: #1a202c; 
+    color: #00ff41; 
+    padding: 20px; 
+    border-radius: 10px; 
+    margin-bottom: 20px;
+    text-align: right; 
+    font-size: 1.8em; 
+    min-height: 100px; 
+    font-family: 'Courier New', monospace;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+}
+
+.expresion { 
+    font-size: 0.7em; 
+    color: #68d391; 
+    margin-bottom: 5px; 
+}
+
+.resultado { 
+    font-size: 1em; 
+}
+
+.botones {
+    display: grid; 
+    grid-template-columns: repeat(6, 1fr); 
+    gap: 8px;
+}
+
+.btn {
+    padding: 15px 8px; 
+    border: none; 
+    border-radius: 8px; 
+    font-size: 0.9em; 
+    font-weight: bold;
+    cursor: pointer; 
+    transition: all 0.2s; 
+    user-select: none; 
+    text-align: center;
+}
+
+.btn:hover { 
+    transform: translateY(-1px); 
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2); 
+}
+
+.numero { 
+    background: #f7fafc; 
+    color: #2d3748; 
+}
+
+.numero:hover { 
+    background: #edf2f7; 
+}
+
+.operador { 
+    background: #667eea; 
+    color: white; 
+}
+
+.operador:hover { 
+    background: #5a6fd8; 
+}
+
+.funcion { 
+    background: #38b2ac; 
+    color: white; 
+    font-size: 0.8em; 
+}
+
+.funcion:hover { 
+    background: #319795; 
+}
+
+.especial { 
+    background: #ed8936; 
+    color: white; 
+}
+
+.especial:hover { 
+    background: #dd6b20; 
+}
+
+.igual { 
+    background: #48bb78; 
+    color: white; 
+}
+
+.igual:hover { 
+    background: #38a169; 
+}
+
+.limpiar { 
+    background: #f56565; 
+    color: white; 
+}
+
+.limpiar:hover { 
+    background: #e53e3e; 
+}
+
+.memoria { 
+    background: #9f7aea; 
+    color: white; 
+    font-size: 0.8em; 
+}
+
+.memoria:hover { 
+    background: #805ad5; 
+}
+
+.modo {
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    margin-bottom: 15px;
+}
+
+.modo button {
+    padding: 8px 16px; 
+    border: 2px solid #667eea; 
+    background: white; 
+    color: #667eea;
+    border-radius: 20px; 
+    cursor: pointer; 
+    transition: all 0.2s;
+}
+
+.modo button.activo { 
+    background: #667eea; 
+    color: white; 
+}
+
+.historial {
+    margin-top: 15px; 
+    padding: 15px; 
+    background: #f7fafc; 
+    border-radius: 10px;
+    max-height: 200px; 
+    overflow-y: auto; 
+    font-size: 0.85em;
+}
+
+.operacion { 
+    padding: 8px 0; 
+    border-bottom: 1px solid #e2e8f0; 
+}
+
+.operacion:last-child { 
+    border-bottom: none; 
+}

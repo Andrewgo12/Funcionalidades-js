@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💬 ChatRoom - Chat en Tiempo Real</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-info">
+                <h1>💬 ChatRoom</h1>
+                <div class="connection-status" id="connection-status">
+                    <span class="status-indicator offline"></span>
+                    <span class="status-text">Desconectado</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="settings-btn" class="header-btn">⚙️</button>
+                <button id="users-btn" class="header-btn">👥 <span id="users-count">0</span></button>
+            </div>
+        </div>
+
+        <!-- Main chat area -->
+        <div class="chat-main">
+            <!-- Sidebar -->
+            <div class="chat-sidebar" id="chat-sidebar">
+                <div class="sidebar-section">
+                    <h3>🏠 Salas</h3>
+                    <div class="rooms-list" id="rooms-list">
+                        <div class="room-item active" data-room="general">
+                            <span class="room-icon">💬</span>
+                            <span class="room-name">General</span>
+                            <span class="room-count">0</span>
+                        </div>
+                        <div class="room-item" data-room="random">
+                            <span class="room-icon">🎲</span>
+                            <span class="room-name">Random</span>
+                            <span class="room-count">0</span>
+                        </div>
+                        <div class="room-item" data-room="tech">
+                            <span class="room-icon">💻</span>
+                            <span class="room-name">Tecnología</span>
+                            <span class="room-count">0</span>
+                        </div>
+                    </div>
+                    <button id="create-room-btn" class="create-room-btn">➕ Crear Sala</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>👥 Usuarios Online</h3>
+                    <div class="users-list" id="users-list">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat content -->
+            <div class="chat-content">
+                <!-- Messages area -->
+                <div class="messages-container" id="messages-container">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">👋</div>
+                        <h3>¡Bienvenido al ChatRoom!</h3>
+                        <p>Ingresa tu nombre para comenzar a chatear</p>
+                    </div>
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">Alguien está escribiendo...</span>
+                </div>
+
+                <!-- Message input -->
+                <div class="message-input-container">
+                    <div class="input-actions">
+                        <button id="emoji-btn" class="input-btn">😊</button>
+                        <button id="file-btn" class="input-btn">📎</button>
+                    </div>
+                    <input type="text" id="message-input" class="message-input" placeholder="Escribe tu mensaje..." disabled>
+                    <button id="send-btn" class="send-btn" disabled>📤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal show">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🚀 Únete al Chat</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="username-input">Nombre de usuario:</label>
+                    <input type="text" id="username-input" class="form-control" placeholder="Ingresa tu nombre" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="avatar-select">Elige tu avatar:</label>
+                    <div class="avatar-grid" id="avatar-grid">
+                        <div class="avatar-option active" data-avatar="😊">😊</div>
+                        <div class="avatar-option" data-avatar="😎">😎</div>
+                        <div class="avatar-option" data-avatar="🤖">🤖</div>
+                        <div class="avatar-option" data-avatar="🦄">🦄</div>
+                        <div class="avatar-option" data-avatar="🐱">🐱</div>
+                        <div class="avatar-option" data-avatar="🐶">🐶</div>
+                        <div class="avatar-option" data-avatar="🦊">🦊</div>
+                        <div class="avatar-option" data-avatar="🐼">🐼</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="join-chat-btn" class="btn btn-primary">💬 Unirse al Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Configuración</h2>
+                <button class="modal-close" onclick="closeModal('settings-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="sound-notifications"> 
+                        🔊 Notificaciones de sonido
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="desktop-notifications"> 
+                        🔔 Notificaciones de escritorio
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="theme-select">🎨 Tema:</label>
+                    <select id="theme-select" class="form-control">
+                        <option value="light">Claro</option>
+                        <option value="dark">Oscuro</option>
+                        <option value="blue">Azul</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="font-size-select">📝 Tamaño de fuente:</label>
+                    <select id="font-size-select" class="form-control">
+                        <option value="small">Pequeña</option>
+                        <option value="medium" selected>Mediana</option>
+                        <option value="large">Grande</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('settings-modal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div id="emoji-picker" class="emoji-picker" style="display: none;">
+        <div class="emoji-grid">
+            😊 😂 😍 😘 😜 😎 🤔 😴 😢 😡 
+            👍 👎 👌 ✌️ 🤝 👏 🙏 💪 🎉 🎊
+            ❤️ 💔 💯 🔥 ⭐ 🌟 ✨ 🎈 🎁 🏆
+        </div>
+    </div>
+
+    <!-- File input hidden -->
+    <input type="file" id="file-input" accept="image/*" style="display: none;">
+
+    <script src="chat.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

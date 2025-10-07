@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor Base de Datos JSON</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .form-group { margin: 10px 0; }
+        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; margin: 5px; }
+        button:hover { background: #0056b3; }
+        .resultado { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #f8d7da; color: #721c24; }
+        .exito { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗄️ Gestor de Base de Datos JSON</h1>
+        
+        <div class="form-group">
+            <label>Tabla:</label>
+            <input type="text" id="tabla" placeholder="Nombre de la tabla">
+        </div>
+
+        <div class="form-group">
+            <label>Operación:</label>
+            <select id="operacion">
+                <option value="crear">Crear Registro</option>
+                <option value="obtener">Obtener Registros</option>
+                <option value="actualizar">Actualizar Registro</option>
+                <option value="eliminar">Eliminar Registro</option>
+                <option value="buscar">Buscar</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="campoId" style="display:none;">
+            <label>ID:</label>
+            <input type="text" id="id" placeholder="ID del registro">
+        </div>
+
+        <div class="form-group" id="campoDatos">
+            <label>Datos (JSON):</label>
+            <textarea id="datos" rows="4" placeholder='{"nombre": "Juan", "edad": 30}'></textarea>
+        </div>
+
+        <div class="form-group" id="campoBusqueda" style="display:none;">
+            <label>Campo a buscar:</label>
+            <input type="text" id="campoBuscar" placeholder="nombre">
+            <label>Valor:</label>
+            <input type="text" id="valorBuscar" placeholder="Juan">
+        </div>
+
+        <button onclick="ejecutarOperacion()">Ejecutar</button>
+        <button onclick="limpiarResultado()">Limpiar</button>
+
+        <div id="resultado" class="resultado" style="display:none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('operacion').addEventListener('change', function() {
+            const operacion = this.value;
+            const campoId = document.getElementById('campoId');
+            const campoDatos = document.getElementById('campoDatos');
+            const campoBusqueda = document.getElementById('campoBusqueda');
+
+            campoId.style.display = ['actualizar', 'eliminar'].includes(operacion) ? 'block' : 'none';
+            campoDatos.style.display = ['crear', 'actualizar'].includes(operacion) ? 'block' : 'none';
+            campoBusqueda.style.display = operacion === 'buscar' ? 'block' : 'none';
+        });
+
+        async function ejecutarOperacion() {
+            const tabla = document.getElementById('tabla').value;
+            const operacion = document.getElementById('operacion').value;
+            const id = document.getElementById('id').value;
+            const datos = document.getElementById('datos').value;
+            const campoBuscar = document.getElementById('campoBuscar').value;
+            const valorBuscar = document.getElementById('valorBuscar').value;
+
+            if (!tabla) {
+                mostrarResultado('Error: Debe especificar una tabla', 'error');
+                return;
+            }
+
+            try {
+                let url = `http://localhost:3000/${operacion}/${tabla}`;
+                let opciones = { method: 'GET' };
+
+                if (operacion === 'crear') {
+                    opciones = {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: datos
+                    };
+                } else if (operacion === 'obtener' && id) {
+                    url += `/${id}`;
+                } else if (operacion === 'actualizar') {
+                    url += `/${id}`;
+                    opciones = {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: datos
+                    };
+                } else if (operacion === 'eliminar') {
+                    url += `/${id}`;
+                    opciones = { method: 'DELETE' };
+                } else if (operacion === 'buscar') {
+                    url += `?campo=${campoBuscar}&valor=${valorBuscar}`;
+                }
+
+                const respuesta = await fetch(url, opciones);
+                const resultado = await respuesta.json();
+
+                mostrarResultado(JSON.stringify(resultado, null, 2), respuesta.ok ? 'exito' : 'error');
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        function mostrarResultado(texto, tipo) {
+            const resultado = document.getElementById('resultado');
+            resultado.textContent = texto;
+            resultado.className = `resultado ${tipo}`;
+            resultado.style.display = 'block';
+        }
+
+        function limpiarResultado() {
+            document.getElementById('resultado').style.display = 'none';
+            document.getElementById('datos').value = '';
+            document.getElementById('id').value = '';
+        }
+    </script>
+</body>
+</html>

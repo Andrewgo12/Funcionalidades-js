@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Archivos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #333; margin-bottom: 10px; }
+        .header p { color: #666; }
+        
+        .card { background: white; border-radius: 10px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .card h2 { color: #333; margin-bottom: 15px; border-bottom: 2px solid #007bff; padding-bottom: 5px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; 
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        
+        .btn { padding: 12px 24px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin: 5px; transition: all 0.3s; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #1e7e34; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; }
+        
+        .resultado { padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .exito { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        
+        .tabs { display: flex; margin-bottom: 20px; }
+        .tab { padding: 12px 24px; background: #e9ecef; border: none; cursor: pointer; border-radius: 5px 5px 0 0; margin-right: 2px; }
+        .tab.active { background: #007bff; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .file-drop { border: 2px dashed #007bff; border-radius: 10px; padding: 40px; text-align: center; margin: 20px 0; transition: all 0.3s; }
+        .file-drop:hover { background: #f8f9fa; }
+        .file-drop.dragover { background: #e3f2fd; border-color: #1976d2; }
+        
+        .progress { width: 100%; height: 20px; background: #e9ecef; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .progress-bar { height: 100%; background: #007bff; transition: width 0.3s; }
+        
+        .archivo-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .archivo-info h4 { color: #333; margin-bottom: 10px; }
+        .archivo-info p { margin: 5px 0; color: #666; }
+        
+        .conversion-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0; }
+        .conversion-card { background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .conversion-card:hover { background: #e9ecef; transform: translateY(-2px); }
+        .conversion-card.selected { background: #007bff; color: white; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .tabs { flex-wrap: wrap; }
+            .tab { margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 Conversor de Archivos</h1>
+            <p>Convierte entre formatos JSON, CSV y XML de manera fácil y rápida</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="cambiarTab('subir')">📤 Subir Archivo</button>
+            <button class="tab" onclick="cambiarTab('convertir')">🔄 Convertir</button>
+            <button class="tab" onclick="cambiarTab('archivos')">📋 Archivos</button>
+            <button class="tab" onclick="cambiarTab('manual')">✏️ Manual</button>
+        </div>
+
+        <!-- Tab: Subir Archivo -->
+        <div id="tab-subir" class="tab-content active">
+            <div class="card">
+                <h2>📤 Subir Archivo</h2>
+                <div class="file-drop" id="fileDrop">
+                    <p>📁 Arrastra tu archivo aquí o haz clic para seleccionar</p>
+                    <p><small>Formatos soportados: JSON, CSV, XML (máx. 50MB)</small></p>
+                    <input type="file" id="fileInput" accept=".json,.csv,.xml" style="display: none;">
+                </div>
+                <div class="progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div id="archivoSubido" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Convertir -->
+        <div id="tab-convertir" class="tab-content">
+            <div class="card">
+                <h2>🔄 Opciones de Conversión</h2>
+                <div class="conversion-options">
+                    <div class="conversion-card" onclick="seleccionarConversion('json-csv')">
+                        <h3>📊 JSON → CSV</h3>
+                        <p>Convierte datos JSON a formato CSV</p>
+                    </div>
+                    <div class="conversion-card" onclick="seleccionarConversion('csv-json')">
+                        <h3>📋 CSV → JSON</h3>
+                        <p>Convierte archivos CSV a JSON</p>
+                    </div>
+                    <div class="conversion-card" onclick="seleccionarConversion('json-xml')">
+                        <h3>🏷️ JSON → XML</h3>
+                        <p>Convierte datos JSON a XML</p>
+                    </div>
+                    <div class="conversion-card" onclick="seleccionarConversion('xml-json')">
+                        <h3>📄 XML → JSON</h3>
+                        <p>Convierte archivos XML a JSON</p>
+                    </div>
+                </div>
+                
+                <div id="conversionForm" style="display: none;">
+                    <div class="form-group">
+                        <label>Nombre del archivo de salida:</label>
+                        <input type="text" id="nombreSalida" placeholder="archivo_convertido">
+                    </div>
+                    <div id="datosManual" style="display: none;">
+                        <div class="form-group">
+                            <label>Datos JSON:</label>
+                            <textarea id="datosJSON" placeholder='[{"nombre": "Juan", "edad": 30}]'></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="ejecutarConversion()">🔄 Convertir</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Archivos -->
+        <div id="tab-archivos" class="tab-content">
+            <div class="card">
+                <h2>📋 Gestión de Archivos</h2>
+                <button class="btn btn-primary" onclick="listarArchivos()">🔄 Actualizar Lista</button>
+                <button class="btn btn-warning" onclick="limpiarArchivos()">🧹 Limpiar Temporales</button>
+                <div id="listaArchivos"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Manual -->
+        <div id="tab-manual" class="tab-content">
+            <div class="card">
+                <h2>✏️ Conversión Manual</h2>
+                <div class="form-group">
+                    <label>Tipo de conversión:</label>
+                    <select id="tipoManual">
+                        <option value="json-csv">JSON → CSV</option>
+                        <option value="json-xml">JSON → XML</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Datos de entrada:</label>
+                    <textarea id="datosEntrada" placeholder='[{"nombre": "Juan", "edad": 30}, {"nombre": "María", "edad": 25}]'></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Nombre del archivo:</label>
+                    <input type="text" id="nombreManual" placeholder="mi_archivo">
+                </div>
+                <button class="btn btn-success" onclick="convertirManual()">🚀 Convertir</button>
+            </div>
+        </div>
+
+        <div id="resultado" style="display: none;"></div>
+    </div>
+
+    <script>
+        let archivoActual = null;
+        let tipoConversionSeleccionado = null;
+
+        // Cambiar tabs
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector(`[onclick="cambiarTab('${tab}')"]`).classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+        }
+
+        // Configurar drag & drop
+        const fileDrop = document.getElementById('fileDrop');
+        const fileInput = document.getElementById('fileInput');
+
+        fileDrop.addEventListener('click', () => fileInput.click());
+        fileDrop.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileDrop.classList.add('dragover');
+        });
+        fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('dragover'));
+        fileDrop.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileDrop.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                subirArchivo(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                subirArchivo(e.target.files[0]);
+            }
+        });
+
+        // Subir archivo
+        async function subirArchivo(archivo) {
+            const formData = new FormData();
+            formData.append('archivo', archivo);
+
+            const progressDiv = document.getElementById('uploadProgress');
+            const progressBar = document.getElementById('progressBar');
+            
+            progressDiv.style.display = 'block';
+            progressBar.style.width = '0%';
+
+            try {
+                const respuesta = await fetch('/subir', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                progressBar.style.width = '100%';
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    archivoActual = resultado.archivo;
+                    mostrarInfoArchivo(resultado.archivo);
+                    mostrarResultado('Archivo subido exitosamente', 'exito');
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error al subir archivo: ${error.message}`, 'error');
+            } finally {
+                setTimeout(() => {
+                    progressDiv.style.display = 'none';
+                }, 1000);
+            }
+        }
+
+        // Mostrar información del archivo
+        function mostrarInfoArchivo(archivo) {
+            const div = document.getElementById('archivoSubido');
+            div.innerHTML = `
+                <div class="archivo-info">
+                    <h4>📄 ${archivo.nombre}</h4>
+                    <p><strong>Tamaño:</strong> ${(archivo.tamaño / 1024).toFixed(2)} KB</p>
+                    <p><strong>Formato:</strong> ${archivo.extension.toUpperCase()}</p>
+                    <p><strong>ID:</strong> ${archivo.id}</p>
+                </div>
+            `;
+            div.style.display = 'block';
+        }
+
+        // Seleccionar tipo de conversión
+        function seleccionarConversion(tipo) {
+            document.querySelectorAll('.conversion-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.conversion-card').classList.add('selected');
+            
+            tipoConversionSeleccionado = tipo;
+            
+            const form = document.getElementById('conversionForm');
+            const datosManual = document.getElementById('datosManual');
+            
+            form.style.display = 'block';
+            
+            // Mostrar entrada manual para conversiones desde JSON
+            if (tipo.startsWith('json-')) {
+                datosManual.style.display = 'block';
+            } else {
+                datosManual.style.display = 'none';
+            }
+        }
+
+        // Ejecutar conversión
+        async function ejecutarConversion() {
+            if (!tipoConversionSeleccionado) {
+                mostrarResultado('Selecciona un tipo de conversión', 'error');
+                return;
+            }
+
+            const nombreSalida = document.getElementById('nombreSalida').value || 'archivo_convertido';
+            let datos = {};
+
+            try {
+                if (tipoConversionSeleccionado.startsWith('json-')) {
+                    // Conversión desde JSON
+                    const datosJSON = document.getElementById('datosJSON').value;
+                    if (!datosJSON) {
+                        mostrarResultado('Ingresa los datos JSON', 'error');
+                        return;
+                    }
+                    datos = { datos: JSON.parse(datosJSON), nombreArchivo: nombreSalida };
+                } else {
+                    // Conversión desde archivo subido
+                    if (!archivoActual) {
+                        mostrarResultado('Sube un archivo primero', 'error');
+                        return;
+                    }
+                    datos = { archivoId: archivoActual.id, nombreSalida };
+                }
+
+                const respuesta = await fetch(`/convertir/${tipoConversionSeleccionado}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    mostrarResultado(`
+                        <h4>✅ Conversión exitosa</h4>
+                        <p>${resultado.mensaje}</p>
+                        <p><strong>Archivo:</strong> ${resultado.archivo}</p>
+                        <p><strong>Estadísticas:</strong> ${JSON.stringify(resultado.estadisticas)}</p>
+                        <button class="btn btn-success" onclick="descargarArchivo('${path.basename(resultado.archivo)}')">📥 Descargar</button>
+                    `, 'exito');
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Conversión manual
+        async function convertirManual() {
+            const tipo = document.getElementById('tipoManual').value;
+            const datos = document.getElementById('datosEntrada').value;
+            const nombre = document.getElementById('nombreManual').value || 'manual';
+
+            if (!datos) {
+                mostrarResultado('Ingresa los datos', 'error');
+                return;
+            }
+
+            try {
+                const datosJSON = JSON.parse(datos);
+                const extension = tipo.split('-')[1];
+                
+                const respuesta = await fetch(`/convertir/${tipo}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        datos: datosJSON, 
+                        nombreArchivo: `${nombre}.${extension}` 
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    mostrarResultado(`
+                        <h4>✅ Conversión manual exitosa</h4>
+                        <p>${resultado.mensaje}</p>
+                        <button class="btn btn-success" onclick="descargarArchivo('${path.basename(resultado.archivo)}')">📥 Descargar</button>
+                    `, 'exito');
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Listar archivos
+        async function listarArchivos() {
+            try {
+                const respuesta = await fetch('/archivos');
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    let html = '<h3>📁 Archivos Disponibles</h3>';
+                    
+                    Object.entries(resultado.archivos).forEach(([carpeta, archivos]) => {
+                        html += `<h4>${carpeta.toUpperCase()}</h4>`;
+                        if (archivos.length === 0) {
+                            html += '<p>No hay archivos</p>';
+                        } else {
+                            archivos.forEach(archivo => {
+                                html += `
+                                    <div class="archivo-info">
+                                        <p><strong>${archivo.nombre}</strong></p>
+                                        <p>Tamaño: ${(archivo.tamaño / 1024).toFixed(2)} KB</p>
+                                        ${carpeta === 'salidas' ? `<button class="btn btn-success" onclick="descargarArchivo('${archivo.nombre}')">📥 Descargar</button>` : ''}
+                                    </div>
+                                `;
+                            });
+                        }
+                    });
+                    
+                    document.getElementById('listaArchivos').innerHTML = html;
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Descargar archivo
+        function descargarArchivo(nombre) {
+            window.open(`/descargar/${nombre}`, '_blank');
+        }
+
+        // Limpiar archivos temporales
+        async function limpiarArchivos() {
+            try {
+                const respuesta = await fetch('/limpiar', { method: 'DELETE' });
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    mostrarResultado(resultado.mensaje, 'exito');
+                    listarArchivos();
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Mostrar resultado
+        function mostrarResultado(mensaje, tipo) {
+            const div = document.getElementById('resultado');
+            div.innerHTML = mensaje;
+            div.className = `resultado ${tipo}`;
+            div.style.display = 'block';
+            
+            setTimeout(() => {
+                div.style.display = 'none';
+            }, 5000);
+        }
+
+        // Cargar archivos al iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            listarArchivos();
+        });
+    </script>
+</body>
+</html>

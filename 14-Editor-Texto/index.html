@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 TextEditor Pro - Editor de Texto Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <button id="new-file" class="toolbar-btn" title="Nuevo archivo (Ctrl+N)">
+                    📄 Nuevo
+                </button>
+                <button id="open-file" class="toolbar-btn" title="Abrir archivo (Ctrl+O)">
+                    📂 Abrir
+                </button>
+                <button id="save-file" class="toolbar-btn" title="Guardar (Ctrl+S)">
+                    💾 Guardar
+                </button>
+                <button id="save-as" class="toolbar-btn" title="Guardar como (Ctrl+Shift+S)">
+                    💾 Guardar como
+                </button>
+            </div>
+            
+            <div class="toolbar-group">
+                <button id="undo" class="toolbar-btn" title="Deshacer (Ctrl+Z)">
+                    ↶ Deshacer
+                </button>
+                <button id="redo" class="toolbar-btn" title="Rehacer (Ctrl+Shift+Z)">
+                    ↷ Rehacer
+                </button>
+            </div>
+            
+            <div class="toolbar-group">
+                <select id="font-family" class="toolbar-select">
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Helvetica">Helvetica</option>
+                    <option value="Georgia">Georgia</option>
+                </select>
+                <input type="number" id="font-size" class="toolbar-input" value="3" min="1" max="7">
+            </div>
+            
+            <div class="toolbar-group">
+                <button id="bold" class="toolbar-btn format-btn" title="Negrita (Ctrl+B)" disabled>
+                    <strong>B</strong>
+                </button>
+                <button id="italic" class="toolbar-btn format-btn" title="Cursiva (Ctrl+I)" disabled>
+                    <em>I</em>
+                </button>
+                <button id="underline" class="toolbar-btn format-btn" title="Subrayado (Ctrl+U)" disabled>
+                    <u>U</u>
+                </button>
+            </div>
+            
+            <div class="toolbar-group">
+                <button id="align-left" class="toolbar-btn format-btn" title="Alinear izquierda" disabled>
+                    ⬅️
+                </button>
+                <button id="align-center" class="toolbar-btn format-btn" title="Centrar" disabled>
+                    ↔️
+                </button>
+                <button id="align-right" class="toolbar-btn format-btn" title="Alinear derecha" disabled>
+                    ➡️
+                </button>
+            </div>
+            
+            <div class="toolbar-group">
+                <button id="find-replace" class="toolbar-btn" title="Buscar y reemplazar (Ctrl+F)">
+                    🔍 Buscar
+                </button>
+                <button id="toggle-mode" class="toolbar-btn" title="Cambiar modo">
+                    🎨 WYSIWYG
+                </button>
+            </div>
+            
+            <div class="toolbar-group">
+                <button id="export-pdf" class="toolbar-btn" title="Exportar a PDF">
+                    📄 PDF
+                </button>
+                <button id="export-html" class="toolbar-btn" title="Exportar a HTML">
+                    🌐 HTML
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main editor area -->
+        <div class="editor-main">
+            <!-- Sidebar -->
+            <div class="editor-sidebar">
+                <div class="sidebar-section">
+                    <h3>Archivos</h3>
+                    <ul id="file-list" class="file-list">
+                        <!-- Files will be populated here -->
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Estadísticas</h3>
+                    <div class="stat-item">
+                        <strong>Palabras:</strong> <span id="word-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>Caracteres:</strong> <span id="char-count">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Editor content -->
+            <div class="editor-content">
+                <!-- Tabs -->
+                <div id="editor-tabs" class="editor-tabs">
+                    <!-- Tabs will be populated here -->
+                </div>
+                
+                <!-- Editor area -->
+                <div class="editor-area">
+                    <textarea id="text-editor" class="text-editor" placeholder="Comienza a escribir aquí..."></textarea>
+                    <div id="wysiwyg-editor" class="wysiwyg-editor" contenteditable="true" style="display: none;"></div>
+                    
+                    <!-- Search and replace panel -->
+                    <div id="search-replace" class="search-replace">
+                        <button id="close-search" class="modal-close" style="position: absolute; top: 5px; right: 5px;">×</button>
+                        <input type="text" id="search-input" class="search-input" placeholder="Buscar...">
+                        <input type="text" id="replace-input" class="search-input" placeholder="Reemplazar con...">
+                        <div class="search-buttons">
+                            <button id="find-btn" class="search-btn">Buscar</button>
+                            <button id="replace-btn" class="search-btn">Reemplazar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Status bar -->
+        <div class="status-bar">
+            <div class="status-info">
+                <div class="word-count">
+                    <span>Palabras: <span id="word-count">0</span></span>
+                </div>
+                <div class="char-count">
+                    <span>Caracteres: <span id="char-count">0</span></span>
+                </div>
+                <div class="cursor-position">
+                    <span id="cursor-position">Línea 1, Columna 1</span>
+                </div>
+            </div>
+            <div class="status-mode">
+                <span id="editor-mode">Modo: Texto Plano</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" accept=".txt,.md,.html,.js,.css,.json" style="display: none;">
+    
+    <script src="editor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

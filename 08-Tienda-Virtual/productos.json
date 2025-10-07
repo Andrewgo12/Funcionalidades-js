@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Laptop Gaming",
+    "precio": 1299.99,
+    "categoria": "Electrónicos",
+    "imagen": "https://via.placeholder.com/300x200/667eea/ffffff?text=Laptop+Gaming",
+    "descripcion": "Laptop para gaming con procesador Intel i7, 16GB RAM, RTX 3060",
+    "stock": 15,
+    "descuento": 10
+  },
+  {
+    "id": 2,
+    "nombre": "Smartphone Pro",
+    "precio": 899.99,
+    "categoria": "Electrónicos",
+    "imagen": "https://via.placeholder.com/300x200/48bb78/ffffff?text=Smartphone+Pro",
+    "descripcion": "Smartphone con cámara de 108MP, 256GB almacenamiento, 5G",
+    "stock": 25,
+    "descuento": 15
+  },
+  {
+    "id": 3,
+    "nombre": "Auriculares Bluetooth",
+    "precio": 199.99,
+    "categoria": "Audio",
+    "imagen": "https://via.placeholder.com/300x200/ed8936/ffffff?text=Auriculares+BT",
+    "descripcion": "Auriculares inalámbricos con cancelación de ruido activa",
+    "stock": 50,
+    "descuento": 0
+  },
+  {
+    "id": 4,
+    "nombre": "Tablet 10 pulgadas",
+    "precio": 349.99,
+    "categoria": "Electrónicos",
+    "imagen": "https://via.placeholder.com/300x200/9f7aea/ffffff?text=Tablet+10",
+    "descripcion": "Tablet con pantalla 10.1', 64GB, WiFi + 4G",
+    "stock": 30,
+    "descuento": 5
+  },
+  {
+    "id": 5,
+    "nombre": "Smartwatch Deportivo",
+    "precio": 249.99,
+    "categoria": "Wearables",
+    "imagen": "https://via.placeholder.com/300x200/38b2ac/ffffff?text=Smartwatch",
+    "descripcion": "Reloj inteligente con GPS, monitor cardíaco, resistente al agua",
+    "stock": 40,
+    "descuento": 20
+  },
+  {
+    "id": 6,
+    "nombre": "Cámara Digital",
+    "precio": 599.99,
+    "categoria": "Fotografía",
+    "imagen": "https://via.placeholder.com/300x200/f56565/ffffff?text=Camara+Digital",
+    "descripcion": "Cámara mirrorless 24MP, lente 18-55mm incluida",
+    "stock": 12,
+    "descuento": 8
+  },
+  {
+    "id": 7,
+    "nombre": "Teclado Mecánico",
+    "precio": 129.99,
+    "categoria": "Accesorios",
+    "imagen": "https://via.placeholder.com/300x200/667eea/ffffff?text=Teclado+Mecanico",
+    "descripcion": "Teclado mecánico RGB, switches Cherry MX Blue",
+    "stock": 35,
+    "descuento": 0
+  },
+  {
+    "id": 8,
+    "nombre": "Monitor 4K",
+    "precio": 449.99,
+    "categoria": "Monitores",
+    "imagen": "https://via.placeholder.com/300x200/48bb78/ffffff?text=Monitor+4K",
+    "descripcion": "Monitor 27' 4K UHD, IPS, 60Hz, USB-C",
+    "stock": 20,
+    "descuento": 12
+  }
+]

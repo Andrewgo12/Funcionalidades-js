@@ -1,0 +1,132 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.calculator__display {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 2rem;
+    text-align: right;
+    margin-bottom: 20px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    word-break: break-all;
+}
+
+.calculator__buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.button {
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    height: 60px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button--number {
+    background: #f8f9fa;
+    color: #495057;
+    border: 2px solid #e9ecef;
+}
+
+.button--number:hover {
+    background: #e9ecef;
+}
+
+.button--operator {
+    background: #007bff;
+    color: white;
+}
+
+.button--operator:hover {
+    background: #0056b3;
+}
+
+.button--equals {
+    background: #28a745;
+    color: white;
+    grid-row: span 2;
+}
+
+.button--equals:hover {
+    background: #1e7e34;
+}
+
+.button--clear {
+    background: #dc3545;
+    color: white;
+}
+
+.button--clear:hover {
+    background: #c82333;
+}
+
+.button--zero {
+    grid-column: span 2;
+}
+
+.history {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history__placeholder {
+    color: #6c757d;
+    text-align: center;
+    font-style: italic;
+}
+
+.history__item {
+    padding: 5px 0;
+    border-bottom: 1px solid #e9ecef;
+    font-family: monospace;
+}
+
+.history__item:last-child {
+    border-bottom: none;
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnitConverter - Conversor de Unidades</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📐 UnitConverter</h1>
+            <p>Conversor universal de unidades de medida</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showConverter('length')">📏 Longitud</button>
+            <button class="tab" onclick="showConverter('weight')">⚖️ Peso</button>
+            <button class="tab" onclick="showConverter('temperature')">🌡️ Temperatura</button>
+            <button class="tab" onclick="showConverter('area')">📐 Área</button>
+            <button class="tab" onclick="showConverter('volume')">🧪 Volumen</button>
+            <button class="tab" onclick="showConverter('speed')">🚗 Velocidad</button>
+            <button class="tab" onclick="showConverter('time')">⏰ Tiempo</button>
+            <button class="tab" onclick="showConverter('energy')">⚡ Energía</button>
+        </div>
+
+        <!-- Conversor de Longitud -->
+        <div id="length" class="converter active">
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label>Desde:</label>
+                    <select id="length-from">
+                        <option value="m">Metro (m)</option>
+                        <option value="km">Kilómetro (km)</option>
+                        <option value="cm">Centímetro (cm)</option>
+                        <option value="mm">Milímetro (mm)</option>
+                        <option value="in">Pulgada (in)</option>
+                        <option value="ft">Pie (ft)</option>
+                        <option value="yd">Yarda (yd)</option>
+                        <option value="mi">Milla (mi)</option>
+                    </select>
+                    <input type="number" id="length-input" placeholder="Ingresa valor" oninput="convert('length')">
+                </div>
+                
+                <button class="swap-btn" onclick="swapUnits('length')">⇄</button>
+                
+                <div class="input-group">
+                    <label>Hacia:</label>
+                    <select id="length-to" onchange="convert('length')">
+                        <option value="ft">Pie (ft)</option>
+                        <option value="m">Metro (m)</option>
+                        <option value="km">Kilómetro (km)</option>
+                        <option value="cm">Centímetro (cm)</option>
+                        <option value="mm">Milímetro (mm)</option>
+                        <option value="in">Pulgada (in)</option>
+                        <option value="yd">Yarda (yd)</option>
+                        <option value="mi">Milla (mi)</option>
+                    </select>
+                    <input type="number" id="length-result" readonly>
+                </div>
+            </div>
+            
+            <div class="quick-convert">
+                <h3>Conversiones Rápidas</h3>
+                <div class="quick-buttons">
+                    <div class="quick-btn" onclick="quickConvert('length', 1, 'm', 'ft')">1m → ft</div>
+                    <div class="quick-btn" onclick="quickConvert('length', 1, 'km', 'mi')">1km → mi</div>
+                    <div class="quick-btn" onclick="quickConvert('length', 1, 'in', 'cm')">1in → cm</div>
+                    <div class="quick-btn" onclick="quickConvert('length', 100, 'cm', 'm')">100cm → m</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversor de Peso -->
+        <div id="weight" class="converter">
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label>Desde:</label>
+                    <select id="weight-from">
+                        <option value="kg">Kilogramo (kg)</option>
+                        <option value="g">Gramo (g)</option>
+                        <option value="lb">Libra (lb)</option>
+                        <option value="oz">Onza (oz)</option>
+                        <option value="t">Tonelada (t)</option>
+                        <option value="st">Stone (st)</option>
+                    </select>
+                    <input type="number" id="weight-input" placeholder="Ingresa valor" oninput="convert('weight')">
+                </div>
+                
+                <button class="swap-btn" onclick="swapUnits('weight')">⇄</button>
+                
+                <div class="input-group">
+                    <label>Hacia:</label>
+                    <select id="weight-to" onchange="convert('weight')">
+                        <option value="lb">Libra (lb)</option>
+                        <option value="kg">Kilogramo (kg)</option>
+                        <option value="g">Gramo (g)</option>
+                        <option value="oz">Onza (oz)</option>
+                        <option value="t">Tonelada (t)</option>
+                        <option value="st">Stone (st)</option>
+                    </select>
+                    <input type="number" id="weight-result" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conversor de Temperatura -->
+        <div id="temperature" class="converter">
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label>Desde:</label>
+                    <select id="temperature-from">
+                        <option value="c">Celsius (°C)</option>
+                        <option value="f">Fahrenheit (°F)</option>
+                        <option value="k">Kelvin (K)</option>
+                        <option value="r">Rankine (°R)</option>
+                    </select>
+                    <input type="number" id="temperature-input" placeholder="Ingresa valor" oninput="convert('temperature')">
+                </div>
+                
+                <button class="swap-btn" onclick="swapUnits('temperature')">⇄</button>
+                
+                <div class="input-group">
+                    <label>Hacia:</label>
+                    <select id="temperature-to" onchange="convert('temperature')">
+                        <option value="f">Fahrenheit (°F)</option>
+                        <option value="c">Celsius (°C)</option>
+                        <option value="k">Kelvin (K)</option>
+                        <option value="r">Rankine (°R)</option>
+                    </select>
+                    <input type="number" id="temperature-result" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- Otros conversores similares... -->
+        <div id="area" class="converter">
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label>Desde:</label>
+                    <select id="area-from">
+                        <option value="m2">Metro cuadrado (m²)</option>
+                        <option value="km2">Kilómetro cuadrado (km²)</option>
+                        <option value="cm2">Centímetro cuadrado (cm²)</option>
+                        <option value="ft2">Pie cuadrado (ft²)</option>
+                        <option value="in2">Pulgada cuadrada (in²)</option>
+                        <option value="ha">Hectárea (ha)</option>
+                        <option value="ac">Acre (ac)</option>
+                    </select>
+                    <input type="number" id="area-input" placeholder="Ingresa valor" oninput="convert('area')">
+                </div>
+                
+                <button class="swap-btn" onclick="swapUnits('area')">⇄</button>
+                
+                <div class="input-group">
+                    <label>Hacia:</label>
+                    <select id="area-to" onchange="convert('area')">
+                        <option value="ft2">Pie cuadrado (ft²)</option>
+                        <option value="m2">Metro cuadrado (m²)</option>
+                        <option value="km2">Kilómetro cuadrado (km²)</option>
+                        <option value="cm2">Centímetro cuadrado (cm²)</option>
+                        <option value="in2">Pulgada cuadrada (in²)</option>
+                        <option value="ha">Hectárea (ha)</option>
+                        <option value="ac">Acre (ac)</option>
+                    </select>
+                    <input type="number" id="area-result" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="history" id="history-section" style="display: none;">
+            <h3>📚 Historial de Conversiones</h3>
+            <div id="conversion-history"></div>
+            <button class="clear-history" onclick="clearHistory()">🗑️ Limpiar Historial</button>
+        </div>
+    </div>
+
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

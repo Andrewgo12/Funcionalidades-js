@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖼️ ImageGallery - Galería de Imágenes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ ImageGallery</h1>
+            <p>Organiza, visualiza y gestiona tus imágenes de forma elegante</p>
+        </div>
+
+        <div class="gallery-controls">
+            <div id="upload-area" class="upload-area">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Arrastra y suelta imágenes aquí</div>
+                <div class="upload-subtext">o haz clic para seleccionar archivos</div>
+            </div>
+
+            <div class="controls-row">
+                <div class="control-group">
+                    <div class="view-toggle">
+                        <button id="view-grid" class="view-btn active">🔲 Cuadrícula</button>
+                        <button id="view-list" class="view-btn">📋 Lista</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <select id="sort-select" class="filter-select">
+                        <option value="name">Ordenar por Nombre</option>
+                        <option value="date">Ordenar por Fecha</option>
+                        <option value="size">Ordenar por Tamaño</option>
+                    </select>
+
+                    <select id="filter-select" class="filter-select">
+                        <option value="all">Todas las imágenes</option>
+                        <option value="recent">Recientes (7 días)</option>
+                        <option value="large">Grandes (>2MB)</option>
+                        <option value="small">Pequeñas (≤1MB)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <input type="text" id="search-input" class="search-box" placeholder="🔍 Buscar imágenes...">
+                </div>
+
+                <div class="control-group">
+                    <button id="slideshow-btn" class="btn">🎬 Slideshow</button>
+                    <button id="clear-all" class="btn">🗑️ Limpiar Todo</button>
+                    <button id="download-all" class="btn">📥 Descargar Todo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-stats">
+            <div class="stat-item">
+                <span id="total-images" class="stat-value">0</span>
+                <div class="stat-label">Total Imágenes</div>
+            </div>
+            <div class="stat-item">
+                <span id="filtered-images" class="stat-value">0</span>
+                <div class="stat-label">Mostrando</div>
+            </div>
+            <div class="stat-item">
+                <span id="total-size" class="stat-value">0 MB</span>
+                <div class="stat-label">Tamaño Total</div>
+            </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid grid-view">
+            <!-- Las imágenes se cargan dinámicamente aquí -->
+        </div>
+    </div>
+
+    <!-- Modal para visualizar imágenes -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content">
+            <button id="modal-close" class="modal-close">×</button>
+            <button id="modal-prev" class="modal-nav prev">‹</button>
+            <button id="modal-next" class="modal-nav next">›</button>
+            
+            <img id="modal-image" class="modal-image" src="" alt="">
+            
+            <div class="modal-controls">
+                <button id="modal-download" class="modal-btn">📥 Descargar</button>
+                <button id="modal-rotate" class="modal-btn">🔄 Rotar</button>
+                <button id="modal-delete" class="modal-btn">🗑️ Eliminar</button>
+            </div>
+        </div>
+        
+        <!-- Controles de slideshow -->
+        <div id="slideshow-controls" class="slideshow-controls" style="display: none;">
+            <button id="slideshow-play" class="slideshow-btn">▶️</button>
+            <button id="slideshow-pause" class="slideshow-btn">⏸️</button>
+            <select id="slideshow-speed" class="slideshow-btn">
+                <option value="2">2s</option>
+                <option value="3" selected>3s</option>
+                <option value="5">5s</option>
+                <option value="10">10s</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Input oculto para selección de archivos -->
+    <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+
+    <script src="gallery.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

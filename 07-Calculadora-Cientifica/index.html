@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculadora">
+        <div class="modo">
+            <button class="activo" onclick="cambiarModo('deg')">DEG</button>
+            <button onclick="cambiarModo('rad')">RAD</button>
+        </div>
+        
+        <div class="pantalla">
+            <div class="expresion" id="expresion"></div>
+            <div class="resultado" id="pantalla">0</div>
+        </div>
+        
+        <div class="botones">
+            <!-- Fila 1 -->
+            <button class="btn memoria" onclick="memoriaLimpiar()">MC</button>
+            <button class="btn memoria" onclick="memoriaRecuperar()">MR</button>
+            <button class="btn memoria" onclick="memoriaSumar()">M+</button>
+            <button class="btn memoria" onclick="memoriaRestar()">M-</button>
+            <button class="btn limpiar" onclick="limpiar()">C</button>
+            <button class="btn limpiar" onclick="borrar()">⌫</button>
+            
+            <!-- Fila 2 -->
+            <button class="btn funcion" onclick="agregar('sin(')">sin</button>
+            <button class="btn funcion" onclick="agregar('cos(')">cos</button>
+            <button class="btn funcion" onclick="agregar('tan(')">tan</button>
+            <button class="btn funcion" onclick="agregar('log(')">log</button>
+            <button class="btn funcion" onclick="agregar('ln(')">ln</button>
+            <button class="btn operador" onclick="agregar('/')">/</button>
+            
+            <!-- Fila 3 -->
+            <button class="btn funcion" onclick="agregar('asin(')">asin</button>
+            <button class="btn funcion" onclick="agregar('acos(')">acos</button>
+            <button class="btn funcion" onclick="agregar('atan(')">atan</button>
+            <button class="btn funcion" onclick="agregar('sqrt(')">√</button>
+            <button class="btn especial" onclick="agregar('^')">x^y</button>
+            <button class="btn operador" onclick="agregar('*')">×</button>
+            
+            <!-- Fila 4 -->
+            <button class="btn numero" onclick="agregar('7')">7</button>
+            <button class="btn numero" onclick="agregar('8')">8</button>
+            <button class="btn numero" onclick="agregar('9')">9</button>
+            <button class="btn especial" onclick="agregar('(')">(</button>
+            <button class="btn especial" onclick="agregar(')')">)</button>
+            <button class="btn operador" onclick="agregar('-')">-</button>
+            
+            <!-- Fila 5 -->
+            <button class="btn numero" onclick="agregar('4')">4</button>
+            <button class="btn numero" onclick="agregar('5')">5</button>
+            <button class="btn numero" onclick="agregar('6')">6</button>
+            <button class="btn especial" onclick="agregarConstante('π')">π</button>
+            <button class="btn especial" onclick="agregarConstante('e')">e</button>
+            <button class="btn operador" onclick="agregar('+')">+</button>
+            
+            <!-- Fila 6 -->
+            <button class="btn numero" onclick="agregar('1')">1</button>
+            <button class="btn numero" onclick="agregar('2')">2</button>
+            <button class="btn numero" onclick="agregar('3')">3</button>
+            <button class="btn funcion" onclick="agregar('!')">n!</button>
+            <button class="btn funcion" onclick="agregar('%')">%</button>
+            <button class="btn igual" onclick="calcular()" rowspan="2">=</button>
+            
+            <!-- Fila 7 -->
+            <button class="btn numero" onclick="agregar('0')" style="grid-column: span 2;">0</button>
+            <button class="btn numero" onclick="agregar('.')">.</button>
+            <button class="btn funcion" onclick="cambiarSigno()">±</button>
+            <button class="btn funcion" onclick="agregar('abs(')">|x|</button>
+        </div>
+        
+        <div class="historial" id="historial">
+            <div style="text-align: center; color: #a0aec0;">Historial de cálculos</div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

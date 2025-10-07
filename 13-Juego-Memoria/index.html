@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Memory Game - Juego de Memoria</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="sound-toggle" class="sound-toggle">🔊</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Memory Game</h1>
+            <p>Encuentra todas las parejas y pon a prueba tu memoria</p>
+        </div>
+
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="easy">Fácil (6 pares)</button>
+                <button class="difficulty-btn" data-difficulty="medium">Medio (8 pares)</button>
+                <button class="difficulty-btn" data-difficulty="hard">Difícil (12 pares)</button>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span id="time-value" class="stat-value">00:00</span>
+                    <div class="stat-label">Tiempo</div>
+                </div>
+                <div class="stat-item">
+                    <span id="moves-value" class="stat-value">0</span>
+                    <div class="stat-label">Movimientos</div>
+                </div>
+                <div class="stat-item">
+                    <span id="pairs-value" class="stat-value">0/6</span>
+                    <div class="stat-label">Parejas</div>
+                </div>
+            </div>
+
+            <div class="control-buttons">
+                <button id="new-game-btn" class="btn">🎮 Nuevo Juego</button>
+                <button id="pause-btn" class="btn btn-secondary" disabled>⏸️ Pausar</button>
+                <button id="hint-btn" class="btn btn-secondary" disabled>💡 Pista</button>
+            </div>
+        </div>
+
+        <div id="game-board" class="game-board easy">
+            <!-- Las cartas se generan dinámicamente -->
+        </div>
+
+        <div id="game-over" class="game-over">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el juego de memoria</p>
+            
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span id="final-score" class="final-stat-value">0</span>
+                    <div class="final-stat-label">Puntuación Final</div>
+                </div>
+                <div class="final-stat">
+                    <span id="final-time" class="final-stat-value">00:00</span>
+                    <div class="final-stat-label">Tiempo Total</div>
+                </div>
+                <div class="final-stat">
+                    <span id="final-moves" class="final-stat-value">0</span>
+                    <div class="final-stat-label">Movimientos</div>
+                </div>
+                <div class="final-stat">
+                    <span id="final-difficulty" class="final-stat-value">EASY</span>
+                    <div class="final-stat-label">Dificultad</div>
+                </div>
+            </div>
+            
+            <button onclick="memoryGame.newGame()" class="btn">🎮 Jugar de Nuevo</button>
+        </div>
+
+        <div class="leaderboard">
+            <h3>🏆 Mejores Puntuaciones</h3>
+            <div id="leaderboard-list" class="leaderboard-list">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

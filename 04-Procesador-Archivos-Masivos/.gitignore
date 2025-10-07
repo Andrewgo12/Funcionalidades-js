@@ -1,0 +1,36 @@
+# Dependencias
+node_modules/
+npm-debug.log*
+
+# Archivos procesados
+entrada/
+salida/
+temporal/
+test_files/
+
+# Logs
+*.log
+procesador.log
+
+# Archivos temporales
+*.tmp
+*.temp
+temp_*
+tmp_*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos de datos
+*.txt
+*.csv
+*.json
+*.xml
+*.log

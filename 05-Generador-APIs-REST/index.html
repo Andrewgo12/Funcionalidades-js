@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de APIs REST</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; color: white; margin-bottom: 30px; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        
+        .tabs { display: flex; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { padding: 12px 24px; background: rgba(255,255,255,0.2); border: none; cursor: pointer; border-radius: 8px 8px 0 0; margin-right: 2px; color: white; font-weight: bold; }
+        .tab.active { background: white; color: #333; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .card { background: white; border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .card h2 { color: #333; margin-bottom: 15px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #667eea; outline: none; }
+        
+        .btn { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; margin: 5px; transition: all 0.3s; font-weight: bold; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5a6fd8; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #218838; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-info:hover { background: #138496; }
+        
+        .campo-config { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #667eea; }
+        .campo-config h4 { color: #333; margin-bottom: 10px; }
+        .campo-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
+        
+        .api-item { background: #f8f9fa; padding: 20px; margin: 15px 0; border-radius: 10px; border-left: 5px solid #667eea; }
+        .api-item h3 { color: #333; margin-bottom: 10px; }
+        .api-item p { color: #666; margin: 5px 0; }
+        .api-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 10px 0; }
+        .stat { text-align: center; padding: 10px; background: white; border-radius: 5px; }
+        .stat-value { font-size: 1.2em; font-weight: bold; color: #667eea; }
+        .stat-label { font-size: 0.8em; color: #666; }
+        
+        .endpoint-item { background: #e9ecef; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .method { display: inline-block; padding: 4px 8px; border-radius: 4px; color: white; font-weight: bold; margin-right: 10px; font-size: 12px; }
+        .get { background: #28a745; }
+        .post { background: #007bff; }
+        .put { background: #ffc107; color: #212529; }
+        .patch { background: #6f42c1; }
+        .delete { background: #dc3545; }
+        
+        .resultado { padding: 15px; margin: 15px 0; border-radius: 8px; }
+        .exito { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        
+        .json-editor { font-family: 'Courier New', monospace; background: #2d3748; color: #e2e8f0; padding: 15px; border-radius: 8px; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .tabs { flex-direction: column; }
+            .tab { margin-bottom: 5px; border-radius: 8px; }
+            .campo-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Generador de APIs REST</h1>
+            <p>Crea APIs REST completas automáticamente con CRUD y documentación</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="cambiarTab('crear')">➕ Crear API</button>
+            <button class="tab" onclick="cambiarTab('apis')">📋 Mis APIs</button>
+            <button class="tab" onclick="cambiarTab('probar')">🧪 Probar API</button>
+            <button class="tab" onclick="cambiarTab('documentacion')">📚 Documentación</button>
+        </div>
+
+        <!-- Tab: Crear API -->
+        <div id="tab-crear" class="tab-content active">
+            <div class="card">
+                <h2>➕ Crear Nueva API</h2>
+                
+                <div class="form-group">
+                    <label>Nombre de la API:</label>
+                    <input type="text" id="nombreAPI" placeholder="usuarios, productos, pedidos...">
+                    <small>Se usará como endpoint: /api/nombre</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <input type="text" id="descripcionAPI" placeholder="API para gestionar usuarios del sistema">
+                </div>
+
+                <div class="form-group">
+                    <label>Versión:</label>
+                    <input type="text" id="versionAPI" value="1.0.0">
+                </div>
+
+                <h3>📝 Configuración de Campos</h3>
+                <div id="camposContainer">
+                    <div class="campo-config">
+                        <h4>Campo 1</h4>
+                        <div class="campo-row">
+                            <input type="text" placeholder="Nombre del campo" class="campo-nombre">
+                            <select class="campo-tipo">
+                                <option value="string">Texto</option>
+                                <option value="number">Número</option>
+                                <option value="boolean">Booleano</option>
+                                <option value="date">Fecha</option>
+                                <option value="email">Email</option>
+                                <option value="array">Array</option>
+                            </select>
+                            <label><input type="checkbox" class="campo-requerido"> Requerido</label>
+                            <button class="btn btn-danger" onclick="eliminarCampo(this)">❌</button>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <input type="text" placeholder="Descripción del campo" class="campo-descripcion" style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-info" onclick="agregarCampo()">➕ Agregar Campo</button>
+
+                <h3>⚙️ Opciones Avanzadas</h3>
+                <div class="form-group">
+                    <label><input type="checkbox" id="paginacion" checked> Habilitar paginación</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="filtros" checked> Habilitar filtros</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="ordenamiento" checked> Habilitar ordenamiento</label>
+                </div>
+
+                <button class="btn btn-primary" onclick="crearAPI()">🚀 Crear API</button>
+            </div>
+        </div>
+
+        <!-- Tab: Mis APIs -->
+        <div id="tab-apis" class="tab-content">
+            <div class="card">
+                <h2>📋 APIs Creadas</h2>
+                <button class="btn btn-primary" onclick="cargarAPIs()">🔄 Actualizar</button>
+                <div id="listaAPIs"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Probar API -->
+        <div id="tab-probar" class="tab-content">
+            <div class="card">
+                <h2>🧪 Probar API</h2>
+                
+                <div class="form-group">
+                    <label>Seleccionar API:</label>
+                    <select id="apiProbar">
+                        <option value="">Seleccionar API...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Endpoint:</label>
+                    <select id="endpointProbar">
+                        <option value="">Seleccionar endpoint...</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="parametrosContainer" style="display: none;">
+                    <label>Parámetros:</label>
+                    <div id="parametrosForm"></div>
+                </div>
+
+                <div class="form-group" id="cuerpoContainer" style="display: none;">
+                    <label>Cuerpo de la petición (JSON):</label>
+                    <textarea id="cuerpoJSON" rows="6" class="json-editor"></textarea>
+                </div>
+
+                <button class="btn btn-success" onclick="ejecutarPrueba()">▶️ Ejecutar</button>
+
+                <div id="resultadoPrueba" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Documentación -->
+        <div id="tab-documentacion" class="tab-content">
+            <div class="card">
+                <h2>📚 Documentación</h2>
+                
+                <div class="form-group">
+                    <label>API a documentar:</label>
+                    <select id="apiDocumentar">
+                        <option value="">Seleccionar API...</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-info" onclick="generarDocumentacion()">📖 Generar Documentación</button>
+                <button class="btn btn-success" onclick="abrirSwagger()">🌐 Abrir Swagger UI</button>
+
+                <div id="documentacionContainer"></div>
+            </div>
+        </div>
+
+        <div id="resultado" style="display: none;"></div>
+    </div>
+
+    <script>
+        let contadorCampos = 1;
+
+        // Cambiar tabs
+        function cambiarTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector(`[onclick="cambiarTab('${tab}')"]`).classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            if (tab === 'apis') cargarAPIs();
+            if (tab === 'probar' || tab === 'documentacion') cargarAPIsSelect();
+        }
+
+        // Agregar campo
+        function agregarCampo() {
+            contadorCampos++;
+            const container = document.getElementById('camposContainer');
+            const div = document.createElement('div');
+            div.className = 'campo-config';
+            div.innerHTML = `
+                <h4>Campo ${contadorCampos}</h4>
+                <div class="campo-row">
+                    <input type="text" placeholder="Nombre del campo" class="campo-nombre">
+                    <select class="campo-tipo">
+                        <option value="string">Texto</option>
+                        <option value="number">Número</option>
+                        <option value="boolean">Booleano</option>
+                        <option value="date">Fecha</option>
+                        <option value="email">Email</option>
+                        <option value="array">Array</option>
+                    </select>
+                    <label><input type="checkbox" class="campo-requerido"> Requerido</label>
+                    <button class="btn btn-danger" onclick="eliminarCampo(this)">❌</button>
+                </div>
+                <div style="margin-top: 10px;">
+                    <input type="text" placeholder="Descripción del campo" class="campo-descripcion" style="width: 100%;">
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        // Eliminar campo
+        function eliminarCampo(btn) {
+            btn.closest('.campo-config').remove();
+        }
+
+        // Crear API
+        async function crearAPI() {
+            const nombre = document.getElementById('nombreAPI').value;
+            const descripcion = document.getElementById('descripcionAPI').value;
+            const version = document.getElementById('versionAPI').value;
+            
+            if (!nombre) {
+                mostrarResultado('El nombre de la API es requerido', 'error');
+                return;
+            }
+
+            // Recopilar campos
+            const campos = {};
+            document.querySelectorAll('.campo-config').forEach(campo => {
+                const nombreCampo = campo.querySelector('.campo-nombre').value;
+                const tipo = campo.querySelector('.campo-tipo').value;
+                const requerido = campo.querySelector('.campo-requerido').checked;
+                const descripcionCampo = campo.querySelector('.campo-descripcion').value;
+                
+                if (nombreCampo) {
+                    campos[nombreCampo] = {
+                        tipo,
+                        requerido,
+                        descripcion: descripcionCampo
+                    };
+                }
+            });
+
+            if (Object.keys(campos).length === 0) {
+                mostrarResultado('Debe definir al menos un campo', 'error');
+                return;
+            }
+
+            const configuracion = {
+                descripcion,
+                version,
+                campos,
+                paginacion: document.getElementById('paginacion').checked,
+                filtros: document.getElementById('filtros').checked,
+                ordenamiento: document.getElementById('ordenamiento').checked
+            };
+
+            try {
+                const respuesta = await fetch('/admin/apis', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, configuracion })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    mostrarResultado(`
+                        <h4>✅ API creada exitosamente</h4>
+                        <p><strong>Nombre:</strong> ${resultado.api}</p>
+                        <p><strong>Endpoints:</strong> ${Object.keys(resultado.rutas).length}</p>
+                        <p><strong>Base URL:</strong> /api/${resultado.api}</p>
+                    `, 'exito');
+                    
+                    // Limpiar formulario
+                    document.getElementById('nombreAPI').value = '';
+                    document.getElementById('descripcionAPI').value = '';
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Cargar APIs
+        async function cargarAPIs() {
+            try {
+                const respuesta = await fetch('/admin/apis');
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    let html = '';
+                    
+                    if (resultado.apis.length === 0) {
+                        html = '<p>No hay APIs creadas</p>';
+                    } else {
+                        resultado.apis.forEach(api => {
+                            html += `
+                                <div class="api-item">
+                                    <h3>🔧 ${api.nombre}</h3>
+                                    <p>${api.descripcion}</p>
+                                    <div class="api-stats">
+                                        <div class="stat">
+                                            <div class="stat-value">${api.version}</div>
+                                            <div class="stat-label">Versión</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">${api.registros}</div>
+                                            <div class="stat-label">Registros</div>
+                                        </div>
+                                        <div class="stat">
+                                            <div class="stat-value">${api.rutas}</div>
+                                            <div class="stat-label">Endpoints</div>
+                                        </div>
+                                    </div>
+                                    <p><strong>Creada:</strong> ${new Date(api.fechaCreacion).toLocaleString()}</p>
+                                    <p><strong>Base URL:</strong> <code>/api/${api.nombre}</code></p>
+                                    <button class="btn btn-info" onclick="verEndpoints('${api.nombre}')">📋 Ver Endpoints</button>
+                                    <button class="btn btn-success" onclick="abrirAPI('${api.nombre}')">🌐 Abrir API</button>
+                                    <button class="btn btn-danger" onclick="eliminarAPI('${api.nombre}')">🗑️ Eliminar</button>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    document.getElementById('listaAPIs').innerHTML = html;
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Cargar APIs en selects
+        async function cargarAPIsSelect() {
+            try {
+                const respuesta = await fetch('/admin/apis');
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    const selects = ['apiProbar', 'apiDocumentar'];
+                    
+                    selects.forEach(selectId => {
+                        const select = document.getElementById(selectId);
+                        select.innerHTML = '<option value="">Seleccionar API...</option>';
+                        
+                        resultado.apis.forEach(api => {
+                            const option = document.createElement('option');
+                            option.value = api.nombre;
+                            option.textContent = `${api.nombre} (${api.descripcion})`;
+                            select.appendChild(option);
+                        });
+                    });
+                }
+            } catch (error) {
+                console.error('Error al cargar APIs:', error);
+            }
+        }
+
+        // Ver endpoints de una API
+        function verEndpoints(nombre) {
+            const endpoints = [
+                { metodo: 'GET', ruta: `/api/${nombre}`, descripcion: 'Listar todos' },
+                { metodo: 'POST', ruta: `/api/${nombre}`, descripcion: 'Crear nuevo' },
+                { metodo: 'GET', ruta: `/api/${nombre}/{id}`, descripcion: 'Obtener por ID' },
+                { metodo: 'PUT', ruta: `/api/${nombre}/{id}`, descripcion: 'Actualizar completo' },
+                { metodo: 'PATCH', ruta: `/api/${nombre}/{id}`, descripcion: 'Actualizar parcial' },
+                { metodo: 'DELETE', ruta: `/api/${nombre}/{id}`, descripcion: 'Eliminar' }
+            ];
+
+            let html = `<h4>📋 Endpoints de ${nombre}</h4>`;
+            endpoints.forEach(endpoint => {
+                html += `
+                    <div class="endpoint-item">
+                        <span class="method ${endpoint.metodo.toLowerCase()}">${endpoint.metodo}</span>
+                        <strong>${endpoint.ruta}</strong> - ${endpoint.descripcion}
+                    </div>
+                `;
+            });
+
+            mostrarResultado(html, 'info');
+        }
+
+        // Abrir API en nueva ventana
+        function abrirAPI(nombre) {
+            window.open(`/api/${nombre}`, '_blank');
+        }
+
+        // Eliminar API
+        async function eliminarAPI(nombre) {
+            if (!confirm(`¿Estás seguro de eliminar la API "${nombre}"?`)) {
+                return;
+            }
+
+            try {
+                const respuesta = await fetch(`/admin/apis/${nombre}`, {
+                    method: 'DELETE'
+                });
+
+                const resultado = await respuesta.json();
+
+                if (resultado.exito) {
+                    mostrarResultado('API eliminada exitosamente', 'exito');
+                    cargarAPIs();
+                } else {
+                    mostrarResultado(`Error: ${resultado.error}`, 'error');
+                }
+            } catch (error) {
+                mostrarResultado(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Abrir Swagger UI
+        function abrirSwagger() {
+            window.open('/docs', '_blank');
+        }
+
+        // Mostrar resultado
+        function mostrarResultado(mensaje, tipo) {
+            const div = document.getElementById('resultado');
+            div.innerHTML = mensaje;
+            div.className = `resultado ${tipo}`;
+            div.style.display = 'block';
+            
+            setTimeout(() => div.style.display = 'none', 8000);
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarAPIs();
+        });
+    </script>
+</body>
+</html>

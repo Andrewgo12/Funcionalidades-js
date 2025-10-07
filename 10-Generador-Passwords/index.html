@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass - Generador de Contraseñas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 SecurePass</h1>
+            <p>Generador de contraseñas seguras y personalizables</p>
+        </div>
+
+        <form id="password-form">
+            <div class="form-group">
+                <label for="length">Longitud de la contraseña: <span id="length-value">12</span></label>
+                <input type="range" id="length" class="form-control" min="4" max="128" value="12">
+            </div>
+
+            <div class="checkbox-group">
+                <div class="checkbox-item" onclick="toggleCheckbox('uppercase')">
+                    <input type="checkbox" id="uppercase" checked>
+                    <label for="uppercase">Mayúsculas (A-Z)</label>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheckbox('lowercase')">
+                    <input type="checkbox" id="lowercase" checked>
+                    <label for="lowercase">Minúsculas (a-z)</label>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheckbox('numbers')">
+                    <input type="checkbox" id="numbers" checked>
+                    <label for="numbers">Números (0-9)</label>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheckbox('symbols')">
+                    <input type="checkbox" id="symbols">
+                    <label for="symbols">Símbolos (!@#$%)</label>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheckbox('exclude-similar')">
+                    <input type="checkbox" id="exclude-similar">
+                    <label for="exclude-similar">Excluir similares (0,O,l,1)</label>
+                </div>
+                <div class="checkbox-item" onclick="toggleCheckbox('exclude-ambiguous')">
+                    <input type="checkbox" id="exclude-ambiguous">
+                    <label for="exclude-ambiguous">Excluir ambiguos ({}[]())</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="custom-chars">Caracteres personalizados (opcional):</label>
+                <input type="text" id="custom-chars" class="form-control" placeholder="Ej: @#$%&*">
+            </div>
+
+            <div class="form-group">
+                <label for="exclude-chars">Excluir caracteres específicos:</label>
+                <input type="text" id="exclude-chars" class="form-control" placeholder="Ej: 0O1l">
+            </div>
+        </form>
+
+        <div class="strength-meter">
+            <div>Fortaleza de la contraseña: <span id="strength-text">Media</span></div>
+            <div class="strength-bar">
+                <div id="strength-fill" class="strength-fill strength-fair" style="width: 50%"></div>
+            </div>
+        </div>
+
+        <div class="password-output">
+            <div id="password-display" class="password-display">
+                Haz clic en "Generar" para crear una contraseña
+            </div>
+            <button id="copy-btn" class="copy-btn" onclick="copyPassword()" style="display: none;">
+                📋 Copiar
+            </button>
+        </div>
+
+        <button type="button" class="btn" onclick="generatePassword()">
+            🎲 Generar Contraseña
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="generateMultiple()">
+            📝 Generar 5 Contraseñas
+        </button>
+
+        <div class="history" id="history-section" style="display: none;">
+            <h3>📚 Historial de Contraseñas</h3>
+            <div id="password-history"></div>
+            <button class="btn-small btn-delete" onclick="clearHistory()" style="margin-top: 10px;">
+                🗑️ Limpiar Historial
+            </button>
+        </div>
+
+        <div class="tips">
+            <h4>💡 Consejos de Seguridad</h4>
+            <ul>
+                <li>Usa contraseñas de al menos 12 caracteres</li>
+                <li>Combina mayúsculas, minúsculas, números y símbolos</li>
+                <li>No reutilices contraseñas importantes</li>
+                <li>Usa un gestor de contraseñas</li>
+                <li>Cambia contraseñas regularmente</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="password-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

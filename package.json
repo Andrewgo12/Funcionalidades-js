@@ -1,0 +1,38 @@
+{
+  "name": "funcionalidades-javascript",
+  "version": "1.0.0",
+  "description": "Colección completa de 18 proyectos JavaScript que demuestran diferentes funcionalidades y técnicas de desarrollo web moderno",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "javascript",
+    "html5",
+    "css3",
+    "frontend",
+    "backend",
+    "nodejs",
+    "express",
+    "calculator",
+    "games",
+    "tools",
+    "utilities"
+  ],
+  "author": "JavaScript Developer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/funcionalidades-javascript.git"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}

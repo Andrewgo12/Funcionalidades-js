@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalClock - Reloj Digital Avanzado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕐 DigitalClock</h1>
+            <p>Reloj digital avanzado con múltiples funciones</p>
+        </div>
+
+        <div class="themes">
+            <div class="theme-btn theme-default active" onclick="changeTheme('default')"></div>
+            <div class="theme-btn theme-sunset" onclick="changeTheme('sunset')"></div>
+            <div class="theme-btn theme-ocean" onclick="changeTheme('ocean')"></div>
+            <div class="theme-btn theme-forest" onclick="changeTheme('forest')"></div>
+            <div class="theme-btn theme-night" onclick="changeTheme('night')"></div>
+        </div>
+
+        <div class="main-clock">
+            <div id="digital-time" class="digital-time">00:00:00</div>
+            <div id="date-display" class="date-display">Cargando...</div>
+            <div id="timezone-display" class="timezone-display">UTC</div>
+            
+            <div class="controls">
+                <button class="btn active" onclick="toggleFormat()">12/24H</button>
+                <button class="btn" onclick="toggleSeconds()">Segundos</button>
+                <button class="btn" onclick="toggleFullscreen()">Pantalla Completa</button>
+                <button class="btn" onclick="speakTime()">🔊 Hablar Hora</button>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <!-- Cronómetro -->
+            <div class="feature-card">
+                <h3>⏱️ Cronómetro</h3>
+                <div class="stopwatch">
+                    <div id="stopwatch-display" class="stopwatch-display">00:00:00</div>
+                    <div class="stopwatch-controls">
+                        <button class="btn" onclick="startStopwatch()">▶️ Iniciar</button>
+                        <button class="btn" onclick="pauseStopwatch()">⏸️ Pausar</button>
+                        <button class="btn" onclick="resetStopwatch()">🔄 Reset</button>
+                        <button class="btn" onclick="lapStopwatch()">📍 Vuelta</button>
+                    </div>
+                    <div id="laps" style="margin-top: 15px; max-height: 150px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+            <!-- Temporizador -->
+            <div class="feature-card">
+                <h3>⏲️ Temporizador</h3>
+                <div class="timer">
+                    <div class="timer-input">
+                        <input type="number" id="timer-hours" placeholder="HH" min="0" max="23" value="0">
+                        <input type="number" id="timer-minutes" placeholder="MM" min="0" max="59" value="5">
+                        <input type="number" id="timer-seconds" placeholder="SS" min="0" max="59" value="0">
+                    </div>
+                    <div id="timer-display" class="timer-display">05:00</div>
+                    <div class="timer-controls">
+                        <button class="btn" onclick="startTimer()">▶️ Iniciar</button>
+                        <button class="btn" onclick="pauseTimer()">⏸️ Pausar</button>
+                        <button class="btn" onclick="resetTimer()">🔄 Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relojes Mundiales -->
+            <div class="feature-card">
+                <h3>🌍 Relojes Mundiales</h3>
+                <div class="world-clocks" id="world-clocks">
+                    <!-- Se llenan dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Alarmas -->
+            <div class="feature-card">
+                <h3>⏰ Alarmas</h3>
+                <div class="add-alarm">
+                    <input type="time" id="alarm-time" style="flex: 1;">
+                    <input type="text" id="alarm-label" placeholder="Etiqueta (opcional)" style="flex: 2;">
+                    <button class="btn" onclick="addAlarm()">➕ Agregar</button>
+                </div>
+                <div id="alarms-list" class="alarms-list">
+                    <!-- Se llenan dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="clock.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
